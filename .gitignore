@@ -6,3 +6,12 @@ api/my-java-api/target/
 ui/.env
 api/my-java-api/target/classes/com/example/sql_testing.class
 api/my-java-api/target/classes/com/example/*
+api/my-java-api/target/classes/com/example/
+api/my-java-api/target
+api/my-java-api/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
+api/my-java-api/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst
+api/my-java-api/target/classes/com/example/sql_testing.class
+api/my-java-api/target/classes/com/example/RosaryRoomServer$Translator.class
+api/my-java-api/target/classes/com/example/RosaryRoomServer$Step.class
+api/my-java-api/target/classes/com/example/App.class
+*.class

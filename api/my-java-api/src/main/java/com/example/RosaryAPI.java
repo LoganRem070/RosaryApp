@@ -88,7 +88,7 @@ public final class RosaryAPI {
     }
 
     StringBuilder sql = new StringBuilder("""
-        SELECT r.mystery, r.decade, r.number, r.reading, p.name, p.text, i.image
+        SELECT r.mystery, r.decade, r.number, r.reading, p.prayer_id, p.name, p.text, i.image
         FROM rosary r
         INNER JOIN prayers p ON p.prayer_id = r.prayer_id
         LEFT JOIN images i ON i.mystery = r.mystery AND i.decade = r.decade
@@ -133,6 +133,7 @@ public final class RosaryAPI {
           String reading = rs.getString("reading");
           String prayerText = rs.getString("text");
           String prayerName = rs.getString("name");
+          int prayerId = rs.getInt("prayer_id");
           if (needsTranslation) {
             reading = translateCached(reading, language);
             prayerText = translateCached(prayerText, language);
@@ -144,10 +145,14 @@ public final class RosaryAPI {
               .append(",\"decade\":").append(rs.getInt("decade"))
               .append(",\"number\":").append(rs.getInt("number"))
               .append(",\"language\":").append(jsonString(language))
+              .append(",\"prayerId\":").append(prayerId)
               .append(",\"reading\":").append(jsonString(reading))
               .append(",\"prayerName\":").append(jsonString(prayerName))
               .append(",\"prayerText\":").append(jsonString(prayerText))
-              .append(",\"image\":").append(img == null ? "null" : jsonString(Base64.getEncoder().encodeToString(img)))
+              .append(",\"image\":").append(
+                  img == null || (num == null && rs.getInt("number") != 0)
+                      ? "null"
+                      : jsonString(Base64.getEncoder().encodeToString(img)))
               .append('}');
         }
         json.append(']');

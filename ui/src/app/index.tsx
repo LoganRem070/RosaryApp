@@ -37,7 +37,12 @@ export default function HomeScreen() {
   const theme = useTheme();
   const router = useRouter();
 
-  const mysteries = ["Joyful", "Glorious", "Sorrowful", "Luminous"];
+  const mysteries = [
+    { label: 'Joyful Mysteries (Mon & Sat)', value: 'Joyful' },
+    { label: 'Glorious Mysteries (Wed & Sun)', value: 'Glorious' },
+    { label: 'Sorrowful Mysteries (Tue & Fri)', value: 'Sorrowful' },
+    { label: 'Luminous Mysteries (Thu)', value: 'Luminous' },
+  ];
 
   const languages = [
     { label: 'English', value: 'English' },
@@ -64,17 +69,17 @@ export default function HomeScreen() {
         <ThemedView type="backgroundElement" style={styles.stepContainer}>
           {mysteries.map((mystery) => (
             <Pressable
-              key={mystery}
+              key={mystery.value}
               onPress={() =>
                 router.push({
                   pathname: '/prayer',
-                  params: { mystery, language: currentLang },
+                  params: { mystery: mystery.value, language: currentLang },
                 })
               }
               style={({ pressed }) => pressed && styles.pressed}
             >
               <ThemedView type="backgroundElement" style={styles.linkButton}>
-                <ThemedText type="link">{mystery} Mysteries</ThemedText>
+                <ThemedText type="link">{mystery.label}</ThemedText>
               </ThemedView>
             </Pressable>
           ))}
@@ -141,6 +146,7 @@ const styles = StyleSheet.create({
   },
   code: {
     textTransform: 'uppercase',
+    textAlign: 'center',
   },
   stepContainer: {
     gap: Spacing.three,
